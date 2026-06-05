@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { FaUser } from "react-icons/fa";
 import defaultProfileImg from "../../assets/images/profile.png";
 
 const Header = () => {
@@ -8,6 +9,7 @@ const Header = () => {
   return (
     <>
       <div className="bg-slate-400 p-4 flex justify-between items-center">
+      <Link to={`/`}>
         <h1
           className="h-min text-4xl font-bold relative"
           style={{
@@ -15,7 +17,7 @@ const Header = () => {
             WebkitTextStroke: "0.7px",
             WebkitTextStrokeColor: "#fff",
           }}
-        >
+      >
           Come
           <span
             className="shadow-xl rounded-lg text-slate-700 text-2xl absolute left-1 top-[-10px] text-center"
@@ -26,6 +28,7 @@ const Header = () => {
             Dream Tours
           </span>
         </h1>
+      </Link>
         <ul className="flex flex-wrap items-center justify-end gap-2 text-white font-semibold list-none">
           <li className="hover:underline hover:scale-105 transition-all duration-150">
             <Link to={`/`}>Home</Link>
@@ -50,7 +53,9 @@ const Header = () => {
                 />
               </Link>
             ) : (
-              <Link to={`/login`}>Login</Link>
+              <Link to={`/login`} title="Login">
+                <FaUser className="text-2xl text-white" />
+              </Link>
             )}
           </li>
         </ul>
